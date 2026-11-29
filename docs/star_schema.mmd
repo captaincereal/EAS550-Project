@@ -1,0 +1,44 @@
+erDiagram
+    fct_order_items }o--|| dim_customers : customer_id
+    fct_order_items }o--|| dim_products : product_id
+    fct_order_items }o--|| dim_sellers : seller_id
+    fct_order_items }o--|| dim_date : purchase_date_key
+
+    fct_order_items {
+        text order_item_key PK
+        text order_id "degenerate"
+        int order_item_id "degenerate"
+        text customer_id FK
+        text product_id FK
+        text seller_id FK
+        date purchase_date_key FK
+        text order_status "degenerate"
+        numeric price "measure"
+        numeric freight_value "measure"
+        numeric line_total "measure"
+        int delivery_days "measure, nullable"
+        boolean is_late "flag, nullable"
+    }
+    dim_customers {
+        text customer_id PK
+        text customer_unique_id
+        text customer_state
+    }
+    dim_products {
+        text product_id PK
+        text product_category
+    }
+    dim_sellers {
+        text seller_id PK
+        text seller_state
+    }
+    dim_date {
+        date date_key PK
+        int year
+        int quarter
+        int month
+        text month_name
+        int day_of_week
+        text day_name
+        boolean is_weekend
+    }
