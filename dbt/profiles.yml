@@ -1,0 +1,15 @@
+# Reads the same DB_* variables as src/load_fixture.py and the CI workflow,
+# so nothing here needs editing between local runs and CI.
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: "{{ env_var('DB_PORT', '5432') | as_number }}"
+      user: "{{ env_var('DB_USER') }}"
+      password: "{{ env_var('DB_PASSWORD') }}"
+      dbname: "{{ env_var('DB_NAME') }}"
+      schema: analytics
+      sslmode: "{{ env_var('DB_SSLMODE', 'prefer') }}"
+      threads: 4
