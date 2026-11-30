@@ -15,3 +15,7 @@ data/subset/*
 data/**/*.csv
 data/**/*.zip
 evidence/reproduced.json
+
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/

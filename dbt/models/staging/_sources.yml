@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: olist
+    description: Phase 1 relational tables loaded from the Olist CSVs.
+    schema: public
+    tables:
+      - name: customers
+      - name: sellers
+      - name: products
+      - name: orders
+      - name: order_items

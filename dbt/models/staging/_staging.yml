@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer record. Source columns kept as is.
+    columns:
+      - name: customer_id
+        description: Order-specific customer record. Each order gets its own value.
+      - name: customer_unique_id
+        description: Identifier for the real buyer. Repeats across customer records.
+      - name: customer_state
+        description: Two-letter Brazilian state code.
+
+  - name: stg_sellers
+    description: One row per seller.
+    columns:
+      - name: seller_id
+        description: Seller identifier.
+      - name: seller_state
+        description: Two-letter Brazilian state code.
+
+  - name: stg_products
+    description: One row per product.
+    columns:
+      - name: product_id
+        description: Product identifier.
+      - name: product_category
+        description: Category name in Portuguese. Null when the source has none.
+
+  - name: stg_orders
+    description: One row per order, with timestamps renamed to end in _at.
+    columns:
+      - name: order_id
+        description: Order identifier.
+      - name: customer_id
+        description: Customer record that placed the order.
+      - name: order_status
+        description: One of the eight source statuses.
+      - name: purchased_at
+        description: When the customer placed the order.
+      - name: approved_at
+        description: Payment approval time. Null until approved.
+      - name: shipped_at
+        description: When the carrier received the order. Null until shipped.
+      - name: delivered_at
+        description: When the customer received the order. Null until delivered.
+      - name: estimated_delivery_at
+        description: Delivery date promised at purchase.
+
+  - name: stg_order_items
+    description: One row per item line within an order.
+    columns:
+      - name: order_id
+        description: Parent order.
+      - name: order_item_id
+        description: Line number within the order. Repeats across orders.
+      - name: product_id
+        description: Product on the line.
+      - name: seller_id
+        description: Seller who fulfills the line.
+      - name: shipping_limit_at
+        description: Latest time the seller should hand the item to the carrier.
+      - name: price
+        description: Item price in BRL.
+      - name: freight_value
+        description: Freight charged for the line in BRL.
