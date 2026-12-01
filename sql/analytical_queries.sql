@@ -1,5 +1,4 @@
--- Q1. How much merchandise and freight does each product category bring in
--- per month, and how big is its slice of that month?
+-- Q1. Top three categories each month by item value, with freight and share.
 -- Exclude canceled and unavailable orders.
 with monthly_category as (
     select
@@ -46,11 +45,8 @@ from ranked
 where category_rank <= 3
 order by year, month, category_rank;
 
--- Q2. Who are the top three sellers in each seller state?
--- Metric: merchandise value, sum(price), excluding canceled and unavailable
--- orders. Ties are broken by more distinct orders first, then
--- by seller_id, so row_number gives every seller one distinct rank and the
--- output is the same on every run.
+-- Q2. Top three sellers per state by item value.
+-- Break ties by order count, then seller ID.
 with seller_totals as (
     select
         s.seller_state,
@@ -93,11 +89,8 @@ from ranked
 where state_rank <= 3
 order by seller_state, state_rank;
 
--- Q3. What share of delivered orders arrive on or before the estimated date,
--- by customer state?
--- Each order counts once. The fact has one row per item, so lines are
--- collapsed to one row per order first, otherwise a five-item order would
--- vote five times. Undelivered orders are left out of the denominator.
+-- Q3. On-time delivery by customer state, counting each order once.
+-- Delivery on the estimated day counts as on time.
 with delivered_orders as (
     select
         f.order_id,
