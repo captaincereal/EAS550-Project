@@ -1,11 +1,13 @@
 # Phase 2 Requirements - Explanation of Where To Find Deliverables
 ## Analytical model
-- Star schema found in /docs
+- Star schema diagram in /docs/star_schema.png, with grain, measures, join paths and fanout explained in /docs/star_schema.md
 
 ## DBT Tests, Models, Source Declarations, etc.
 - All dbt-related files are in /dbt
 - 20 tests: 17 generic tests in /dbt/models/marts/_marts.yml and 3 SQL tests in /dbt/tests
 - Marts and staging found in /dbt/models
+- Source declarations in /dbt/models/staging/_sources.yml
+- Model and column docs in /dbt/models/staging/_staging.yml and /dbt/models/marts/_marts.yml
 - Run `dbt docs generate --profiles-dir .` from /dbt to create docs in /dbt/target (gitignored)
 - Failure examples found on github; see dbt_demo.md for more information
 
