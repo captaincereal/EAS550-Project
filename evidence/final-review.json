@@ -1,0 +1,156 @@
+{
+  "checked_at": "2026-12-13T18:48:47.234188+00:00",
+  "environment": {
+    "pandas": "3.0.3",
+    "SQLAlchemy": "2.0.51",
+    "psycopg": "3.3.4",
+    "psycopg2-binary": "2.9.11",
+    "streamlit": "1.57.0",
+    "dbt-core": "1.12.7",
+    "dbt-postgres": "1.10.2",
+    "sqlfluff": "4.5.0"
+  },
+  "steps": [
+    {
+      "name": "create_small",
+      "exit_code": 0
+    },
+    {
+      "name": "load_small",
+      "exit_code": 0
+    },
+    {
+      "name": "dbt_build_small",
+      "exit_code": 0
+    },
+    {
+      "name": "create_large",
+      "exit_code": 0
+    },
+    {
+      "name": "load_large",
+      "exit_code": 0
+    },
+    {
+      "name": "dbt_build_large",
+      "exit_code": 0
+    },
+    {
+      "name": "create_full",
+      "exit_code": 0
+    },
+    {
+      "name": "schema_full",
+      "exit_code": 0
+    },
+    {
+      "name": "replay_full",
+      "exit_code": 0
+    },
+    {
+      "name": "dbt_build_full",
+      "exit_code": 0
+    },
+    {
+      "name": "dbt_docs_full",
+      "exit_code": 0
+    },
+    {
+      "name": "sql_lint",
+      "exit_code": 0
+    },
+    {
+      "name": "pip_check",
+      "exit_code": 0
+    }
+  ],
+  "databases": {
+    "small": {
+      "dbt_results": {
+        "success": 10,
+        "pass": 20
+      },
+      "dbt_tests": 20,
+      "analytical_query_rows": [
+        10,
+        4,
+        7
+      ]
+    },
+    "large": {
+      "dbt_results": {
+        "success": 10,
+        "pass": 20
+      },
+      "dbt_tests": 20,
+      "analytical_query_rows": [
+        62,
+        31,
+        23
+      ]
+    },
+    "full": {
+      "dbt_results": {
+        "success": 10,
+        "pass": 20
+      },
+      "dbt_tests": 20,
+      "analytical_query_rows": [
+        21,
+        45,
+        27
+      ]
+    }
+  },
+  "dbt_docs_generated": true,
+  "performance_equal_results": true,
+  "performance_rows": 351,
+  "historical_performance_row_claim": {
+    "recorded": 313,
+    "current_fixture": 351
+  },
+  "limitations": [
+    "Neon app queries and read-only role not implemented here",
+    "Hosted Render deployment not verified",
+    "GitHub CI has not run for these local changes"
+  ],
+  "replay_matches_existing_record": {
+    "row_counts": true,
+    "measure_totals": true,
+    "table_sha256": true
+  },
+  "source_checksums_match": {
+    "olist_customers_dataset.csv": true,
+    "olist_order_items_dataset.csv": true,
+    "olist_orders_dataset.csv": true,
+    "olist_products_dataset.csv": true,
+    "olist_sellers_dataset.csv": true
+  },
+  "independent_raw_order_check": {
+    "delivered_orders_with_items": 9436,
+    "late_orders": 406
+  },
+  "ui_tests": {
+    "passed": 15,
+    "evidence": "evidence/ui-tests.txt"
+  },
+  "removed_unused_files": [
+    "neon.ts",
+    "package.json",
+    "package-lock.json"
+  ],
+  "baseline_ci": {
+    "commit": "5e75daea7d922b870b470b5b377227af6fd8a4a3",
+    "url": "https://github.com/jmgensel/EAS550-Project/actions/runs/46792580369",
+    "conclusion": "success",
+    "covers_current_changes": false
+  },
+  "status": "passed_local_checks",
+  "static_checks": {
+    "python_syntax": "passed",
+    "yaml_json_toml": "passed",
+    "local_markdown_links": "passed",
+    "package_contents": "passed",
+    "explicit_drafting_markers_outside_disclosure": 0
+  }
+}

@@ -1,51 +1,34 @@
-# Phase 2 Requirements - Explanation of Where To Find Deliverables
-## Analytical model
-- Star schema diagram in /docs/star_schema.png, with grain, measures, join paths and fanout explained in /docs/star_schema.md
+# Phase 2 models, tests, and evidence
 
-## DBT Tests, Models, Source Declarations, etc.
-- All dbt-related files are in /dbt
-- 20 tests: 17 generic tests in /dbt/models/marts/_marts.yml and 3 SQL tests in /dbt/tests
-- Marts and staging found in /dbt/models
-- Source declarations in /dbt/models/staging/_sources.yml
-- Model and column docs in /dbt/models/staging/_staging.yml and /dbt/models/marts/_marts.yml
-- Run `dbt docs generate --profiles-dir .` from /dbt to create docs in /dbt/target (gitignored)
-- Failure examples found on github; see dbt_demo.md for more information
+The dbt project contains five staging views, one item-line fact table, and four dimensions. [The star schema](star_schema.md) explains the grain, measures, and join paths. Its [diagram](star_schema.png) has an editable [Mermaid source](star_schema.mmd).
 
-## Analytical SQL
-- Queries in [sql/analytical_queries.sql](../sql/analytical_queries.sql)
-- Explanations and results in [analytical_queries.md](analytical_queries.md)
+## Build and tests
 
-## CI
-- Workflow defined in /.github/workflows
-  - Contains working triggers, SQL linting, loading small fixture and running dbt build.
-- Fully set up for automation on new commits & PRs into main on github; see Actions tab
-- Fixture used for automated CI found in /fixtures/small
-  - An additional, larger fixture used for performance testing found in /fixtures/large
-- Tests pass on the most recent commit
+Install the root and development requirements as described in the README. From the repository root:
 
-## Performance
-- Results of performance testing in /docs/performance_evaluation.md
-- Fixture used for performance testing found in /fixtures/large
+```powershell
+.\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
+.\.venv\Scripts\dbt.exe docs generate --project-dir dbt --profiles-dir dbt
+```
 
-# Responsibilities
-Here is the exact agreement on split of responsibility we agreed on:
+The 20 configured tests consist of 17 generic tests in `dbt/models/marts/_marts.yml` and three standalone SQL tests in `dbt/tests/`. Source declarations are in `dbt/models/staging/_sources.yml`. Model and column descriptions are in the staging and marts YAML files.
 
-### Hanu
-- Configure dbt sources.
-- Create staging models.
-- Design fact and dimension tables.
-- Define grain, measures, and join paths.
-- Create star-schema diagram.
-- Implement six dbt tests.
-- Write three analytical SQL queries.
-- Document models and columns.
+[The deliberate-failure examples](dbt_demo.md) link to the separate invalid-fixture branch. Keep those invalid changes out of the submission branch.
 
-### Matt
-- Configure isolated PostgreSQL for CI.
-- Configure GitHub Actions.
-- Implement SQL linting.
-- Load representative fixture data.
-- Run dbt build in CI.
-- Capture passing CI evidence.
-- Demonstrate a failing dbt test with invalid data.
-- Perform EXPLAIN and performance comparisons.
+## SQL and performance
+
+[The three analytical queries](../sql/analytical_queries.sql) have [measure definitions and findings](analytical_queries.md). [The performance note](performance_evaluation.md) retains the Phase 2 timing comparison and its limitations. The larger fixture and its generator are in `fixtures/large` and `src/create_performance_fixture.py`.
+
+## Continuous integration
+
+[Database CI](../.github/workflows/ci.yml) runs SQLFluff, loads `fixtures/small` into an isolated PostgreSQL service, and runs dbt build. It triggers on pull requests to main and pushes to main. Its connection settings target the CI service, not Neon.
+
+[This passing run](https://github.com/jmgensel/EAS550-Project/actions/runs/46792580369) belongs to commit `5e75daea7d922b870b470b5b377227af6fd8a4a3`. It records the earlier repository baseline. It doesn't cover later local changes, which need their own passing GitHub run before submission.
+
+The [December 13 local review](../evidence/final-review.json) records successful builds of all 10 models and all 20 tests on each of the small fixture, large fixture, and full sample. It also records SQL linting, analytical SQL, and docs generation. This is local evidence, not a new GitHub Actions run.
+
+## Agreed responsibilities
+
+My assigned Phase 2 work was the sources, staging models, fact and dimensions, grain and join definitions, star diagram, dbt tests, analytical queries, and model documentation.
+
+Matt's assigned work was isolated PostgreSQL for CI, GitHub Actions, SQL linting, fixtures, passing and failing CI examples, and EXPLAIN comparisons.
