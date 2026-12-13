@@ -1,0 +1,770 @@
+{
+  "checked_at": "2026-12-13T18:48:47.234188+00:00",
+  "queries": {
+    "Q1": [
+      {
+        "year": 2016,
+        "month": 9,
+        "category_rank": 1,
+        "product_category": "beleza_saude",
+        "orders": 1,
+        "merchandise_value": "134.97",
+        "freight_value": "8.49",
+        "pct_of_month": "64.9"
+      },
+      {
+        "year": 2016,
+        "month": 9,
+        "category_rank": 2,
+        "product_category": "moveis_decoracao",
+        "orders": 1,
+        "merchandise_value": "72.89",
+        "freight_value": "63.34",
+        "pct_of_month": "35.1"
+      },
+      {
+        "year": 2016,
+        "month": 10,
+        "category_rank": 1,
+        "product_category": "moveis_decoracao",
+        "orders": 51,
+        "merchandise_value": "5807.89",
+        "freight_value": "1244.39",
+        "pct_of_month": "13.0"
+      },
+      {
+        "year": 2016,
+        "month": 10,
+        "category_rank": 2,
+        "product_category": "perfumaria",
+        "orders": 26,
+        "merchandise_value": "4829.10",
+        "freight_value": "486.10",
+        "pct_of_month": "10.9"
+      },
+      {
+        "year": 2016,
+        "month": 10,
+        "category_rank": 3,
+        "product_category": "beleza_saude",
+        "orders": 42,
+        "merchandise_value": "4414.62",
+        "freight_value": "894.32",
+        "pct_of_month": "9.9"
+      },
+      {
+        "year": 2016,
+        "month": 12,
+        "category_rank": 1,
+        "product_category": "fashion_bolsas_e_acessorios",
+        "orders": 1,
+        "merchandise_value": "10.90",
+        "freight_value": "8.72",
+        "pct_of_month": "100.0"
+      },
+      {
+        "year": 2017,
+        "month": 1,
+        "category_rank": 1,
+        "product_category": "moveis_decoracao",
+        "orders": 137,
+        "merchandise_value": "13521.31",
+        "freight_value": "2940.44",
+        "pct_of_month": "11.3"
+      },
+      {
+        "year": 2017,
+        "month": 1,
+        "category_rank": 2,
+        "product_category": "beleza_saude",
+        "orders": 82,
+        "merchandise_value": "12561.32",
+        "freight_value": "1478.42",
+        "pct_of_month": "10.5"
+      },
+      {
+        "year": 2017,
+        "month": 1,
+        "category_rank": 3,
+        "product_category": "esporte_lazer",
+        "orders": 62,
+        "merchandise_value": "9717.62",
+        "freight_value": "1729.65",
+        "pct_of_month": "8.1"
+      },
+      {
+        "year": 2017,
+        "month": 2,
+        "category_rank": 1,
+        "product_category": "beleza_saude",
+        "orders": 155,
+        "merchandise_value": "22838.79",
+        "freight_value": "3291.29",
+        "pct_of_month": "9.3"
+      },
+      {
+        "year": 2017,
+        "month": 2,
+        "category_rank": 2,
+        "product_category": "moveis_decoracao",
+        "orders": 220,
+        "merchandise_value": "20955.20",
+        "freight_value": "5261.11",
+        "pct_of_month": "8.6"
+      },
+      {
+        "year": 2017,
+        "month": 2,
+        "category_rank": 3,
+        "product_category": "esporte_lazer",
+        "orders": 138,
+        "merchandise_value": "16207.16",
+        "freight_value": "3005.00",
+        "pct_of_month": "6.6"
+      },
+      {
+        "year": 2017,
+        "month": 3,
+        "category_rank": 1,
+        "product_category": "informatica_acessorios",
+        "orders": 149,
+        "merchandise_value": "28145.60",
+        "freight_value": "3235.28",
+        "pct_of_month": "7.6"
+      },
+      {
+        "year": 2017,
+        "month": 3,
+        "category_rank": 2,
+        "product_category": "esporte_lazer",
+        "orders": 169,
+        "merchandise_value": "26849.49",
+        "freight_value": "4271.20",
+        "pct_of_month": "7.3"
+      },
+      {
+        "year": 2017,
+        "month": 3,
+        "category_rank": 3,
+        "product_category": "beleza_saude",
+        "orders": 192,
+        "merchandise_value": "25927.35",
+        "freight_value": "3842.97",
+        "pct_of_month": "7.0"
+      },
+      {
+        "year": 2017,
+        "month": 4,
+        "category_rank": 1,
+        "product_category": "cama_mesa_banho",
+        "orders": 234,
+        "merchandise_value": "24347.69",
+        "freight_value": "4659.67",
+        "pct_of_month": "6.9"
+      },
+      {
+        "year": 2017,
+        "month": 4,
+        "category_rank": 2,
+        "product_category": "esporte_lazer",
+        "orders": 194,
+        "merchandise_value": "24293.76",
+        "freight_value": "4157.52",
+        "pct_of_month": "6.9"
+      },
+      {
+        "year": 2017,
+        "month": 4,
+        "category_rank": 3,
+        "product_category": "relogios_presentes",
+        "orders": 89,
+        "merchandise_value": "23461.09",
+        "freight_value": "1647.75",
+        "pct_of_month": "6.6"
+      },
+      {
+        "year": 2017,
+        "month": 5,
+        "category_rank": 1,
+        "product_category": "informatica_acessorios",
+        "orders": 145,
+        "merchandise_value": "27719.55",
+        "freight_value": "3337.81",
+        "pct_of_month": "10.3"
+      },
+      {
+        "year": 2017,
+        "month": 5,
+        "category_rank": 2,
+        "product_category": "beleza_saude",
+        "orders": 149,
+        "merchandise_value": "23418.46",
+        "freight_value": "3360.89",
+        "pct_of_month": "8.7"
+      },
+      {
+        "year": 2017,
+        "month": 5,
+        "category_rank": 3,
+        "product_category": "esporte_lazer",
+        "orders": 149,
+        "merchandise_value": "21193.17",
+        "freight_value": "3649.97",
+        "pct_of_month": "7.9"
+      }
+    ],
+    "Q2": [
+      {
+        "seller_state": "AC",
+        "state_rank": 1,
+        "seller_id": "4be2e7f96b4fd749d52dff41f80e39dd",
+        "orders": 1,
+        "merchandise_value": "267.00",
+        "pct_of_state": "100.0"
+      },
+      {
+        "seller_state": "AM",
+        "state_rank": 1,
+        "seller_id": "327b89b872c14d1c0be7235ef4871685",
+        "orders": 3,
+        "merchandise_value": "1177.00",
+        "pct_of_state": "100.0"
+      },
+      {
+        "seller_state": "BA",
+        "state_rank": 1,
+        "seller_id": "75d34ebb1bd0bd7dde40dd507b8169c3",
+        "orders": 29,
+        "merchandise_value": "7139.63",
+        "pct_of_state": "69.0"
+      },
+      {
+        "seller_state": "BA",
+        "state_rank": 2,
+        "seller_id": "4aba391bc3b88717ce08eb11e44937b2",
+        "orders": 10,
+        "merchandise_value": "2557.89",
+        "pct_of_state": "24.7"
+      },
+      {
+        "seller_state": "BA",
+        "state_rank": 3,
+        "seller_id": "d03698c2efd04a549382afa6623e27fb",
+        "orders": 3,
+        "merchandise_value": "646.20",
+        "pct_of_state": "6.2"
+      },
+      {
+        "seller_state": "CE",
+        "state_rank": 1,
+        "seller_id": "bbf9ad41dca6603e614efcdad7aab8c4",
+        "orders": 5,
+        "merchandise_value": "2995.00",
+        "pct_of_state": "58.1"
+      },
+      {
+        "seller_state": "CE",
+        "state_rank": 2,
+        "seller_id": "8d79c8a04e42d722a75097ce5cbcf2ef",
+        "orders": 19,
+        "merchandise_value": "1957.90",
+        "pct_of_state": "38.0"
+      },
+      {
+        "seller_state": "CE",
+        "state_rank": 3,
+        "seller_id": "38102b031c2a15e54623d711bfc753d3",
+        "orders": 4,
+        "merchandise_value": "205.00",
+        "pct_of_state": "4.0"
+      },
+      {
+        "seller_state": "DF",
+        "state_rank": 1,
+        "seller_id": "44073f8b7e41514de3b7815dd0237f4f",
+        "orders": 35,
+        "merchandise_value": "4718.63",
+        "pct_of_state": "37.6"
+      },
+      {
+        "seller_state": "DF",
+        "state_rank": 2,
+        "seller_id": "c9a06ece156bb057372c68718ec8909b",
+        "orders": 13,
+        "merchandise_value": "4308.90",
+        "pct_of_state": "34.3"
+      },
+      {
+        "seller_state": "DF",
+        "state_rank": 3,
+        "seller_id": "f3b80352b986ab4d1057a4b724be19d0",
+        "orders": 6,
+        "merchandise_value": "1766.00",
+        "pct_of_state": "14.1"
+      },
+      {
+        "seller_state": "ES",
+        "state_rank": 1,
+        "seller_id": "001cca7ae9ae17fb1caed9dfb1094831",
+        "orders": 44,
+        "merchandise_value": "6377.80",
+        "pct_of_state": "86.3"
+      },
+      {
+        "seller_state": "ES",
+        "state_rank": 2,
+        "seller_id": "2f73e04d12cdf0c945ded66bb3fcf6c7",
+        "orders": 1,
+        "merchandise_value": "620.00",
+        "pct_of_state": "8.4"
+      },
+      {
+        "seller_state": "ES",
+        "state_rank": 3,
+        "seller_id": "2f4b9d112bfa44a214bc6cef085d17c8",
+        "orders": 5,
+        "merchandise_value": "293.99",
+        "pct_of_state": "4.0"
+      },
+      {
+        "seller_state": "GO",
+        "state_rank": 1,
+        "seller_id": "9d5a9018aee56acb367ba9c3f05d1d6a",
+        "orders": 22,
+        "merchandise_value": "2866.89",
+        "pct_of_state": "76.0"
+      },
+      {
+        "seller_state": "GO",
+        "state_rank": 2,
+        "seller_id": "9a84ba99f5367fdbd4598363496f1ea2",
+        "orders": 7,
+        "merchandise_value": "444.00",
+        "pct_of_state": "11.8"
+      },
+      {
+        "seller_state": "GO",
+        "state_rank": 3,
+        "seller_id": "557f22c76691849db52d2abccf0015d0",
+        "orders": 4,
+        "merchandise_value": "314.96",
+        "pct_of_state": "8.4"
+      },
+      {
+        "seller_state": "MG",
+        "state_rank": 1,
+        "seller_id": "8cc6a0e5738e61a87b03c78b2ba9db4b",
+        "orders": 24,
+        "merchandise_value": "13312.40",
+        "pct_of_state": "9.3"
+      },
+      {
+        "seller_state": "MG",
+        "state_rank": 2,
+        "seller_id": "0c8380b62e38e8a1e6adbeba7eb9688c",
+        "orders": 103,
+        "merchandise_value": "9968.89",
+        "pct_of_state": "6.9"
+      },
+      {
+        "seller_state": "MG",
+        "state_rank": 3,
+        "seller_id": "25c5c91f63607446a97b143d2d535d31",
+        "orders": 15,
+        "merchandise_value": "9513.64",
+        "pct_of_state": "6.6"
+      },
+      {
+        "seller_state": "MS",
+        "state_rank": 1,
+        "seller_id": "b1fecf4da1fa2689bccffa0121953643",
+        "orders": 17,
+        "merchandise_value": "3449.75",
+        "pct_of_state": "77.5"
+      },
+      {
+        "seller_state": "MS",
+        "state_rank": 2,
+        "seller_id": "515d781150feed28a6ac091bb0e3cb8c",
+        "orders": 6,
+        "merchandise_value": "1002.35",
+        "pct_of_state": "22.5"
+      },
+      {
+        "seller_state": "PB",
+        "state_rank": 1,
+        "seller_id": "07017df32dc5f2f1d2801e579548d620",
+        "orders": 7,
+        "merchandise_value": "797.49",
+        "pct_of_state": "69.2"
+      },
+      {
+        "seller_state": "PB",
+        "state_rank": 2,
+        "seller_id": "24c1de8d9551c0b4fbc53317d53efda8",
+        "orders": 1,
+        "merchandise_value": "355.00",
+        "pct_of_state": "30.8"
+      },
+      {
+        "seller_state": "PE",
+        "state_rank": 1,
+        "seller_id": "1d0997ff06b524ce9289ffd75114ecd3",
+        "orders": 2,
+        "merchandise_value": "3198.00",
+        "pct_of_state": "85.1"
+      },
+      {
+        "seller_state": "PE",
+        "state_rank": 2,
+        "seller_id": "e49c26c3edfa46d227d5121a6b6e4d37",
+        "orders": 7,
+        "merchandise_value": "561.02",
+        "pct_of_state": "14.9"
+      },
+      {
+        "seller_state": "PR",
+        "state_rank": 1,
+        "seller_id": "522620dcb18a6b31cd7bdf73665113a9",
+        "orders": 52,
+        "merchandise_value": "15705.43",
+        "pct_of_state": "9.4"
+      },
+      {
+        "seller_state": "PR",
+        "state_rank": 2,
+        "seller_id": "ccc4bbb5f32a6ab2b7066a4130f114e3",
+        "orders": 35,
+        "merchandise_value": "11975.30",
+        "pct_of_state": "7.2"
+      },
+      {
+        "seller_state": "PR",
+        "state_rank": 3,
+        "seller_id": "a888faf2d1baececa6baf9c3d603ee1f",
+        "orders": 31,
+        "merchandise_value": "10886.90",
+        "pct_of_state": "6.5"
+      },
+      {
+        "seller_state": "RJ",
+        "state_rank": 1,
+        "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+        "orders": 184,
+        "merchandise_value": "38509.80",
+        "pct_of_state": "44.9"
+      },
+      {
+        "seller_state": "RJ",
+        "state_rank": 2,
+        "seller_id": "46dc3b2cc0980fb8ec44634e21d2718e",
+        "orders": 59,
+        "merchandise_value": "16284.23",
+        "pct_of_state": "19.0"
+      },
+      {
+        "seller_state": "RJ",
+        "state_rank": 3,
+        "seller_id": "54065e9aef7e9e9c2dc23b7594db021a",
+        "orders": 9,
+        "merchandise_value": "4510.00",
+        "pct_of_state": "5.3"
+      },
+      {
+        "seller_state": "RN",
+        "state_rank": 1,
+        "seller_id": "52562a9f449c3dc3d53f5f5b9ed74903",
+        "orders": 4,
+        "merchandise_value": "2379.60",
+        "pct_of_state": "82.7"
+      },
+      {
+        "seller_state": "RN",
+        "state_rank": 2,
+        "seller_id": "02d35243ea2e497335cd0f076b45675d",
+        "orders": 1,
+        "merchandise_value": "498.00",
+        "pct_of_state": "17.3"
+      },
+      {
+        "seller_state": "RO",
+        "state_rank": 1,
+        "seller_id": "3364a91ec4d56c98e44174de954b94f6",
+        "orders": 1,
+        "merchandise_value": "279.99",
+        "pct_of_state": "100.0"
+      },
+      {
+        "seller_state": "RS",
+        "state_rank": 1,
+        "seller_id": "05ff92fedb5be47920fea08e501238b9",
+        "orders": 17,
+        "merchandise_value": "6690.10",
+        "pct_of_state": "19.8"
+      },
+      {
+        "seller_state": "RS",
+        "state_rank": 2,
+        "seller_id": "87142160b41353c4e5fca2360caf6f92",
+        "orders": 59,
+        "merchandise_value": "5422.10",
+        "pct_of_state": "16.0"
+      },
+      {
+        "seller_state": "RS",
+        "state_rank": 3,
+        "seller_id": "062ce95fa2ad4dfaedfc79260130565f",
+        "orders": 32,
+        "merchandise_value": "4485.70",
+        "pct_of_state": "13.3"
+      },
+      {
+        "seller_state": "SC",
+        "state_rank": 1,
+        "seller_id": "a3a38f4affed601eb87a97788c949667",
+        "orders": 97,
+        "merchandise_value": "9662.97",
+        "pct_of_state": "12.7"
+      },
+      {
+        "seller_state": "SC",
+        "state_rank": 2,
+        "seller_id": "eeb6de78f79159600292e314a77cbd18",
+        "orders": 23,
+        "merchandise_value": "8124.00",
+        "pct_of_state": "10.7"
+      },
+      {
+        "seller_state": "SC",
+        "state_rank": 3,
+        "seller_id": "1b4c3a6f53068f0b6944d2d005c9fc89",
+        "orders": 44,
+        "merchandise_value": "7165.70",
+        "pct_of_state": "9.4"
+      },
+      {
+        "seller_state": "SE",
+        "state_rank": 1,
+        "seller_id": "c53bcd3be457a342a97e39e5a9f0be22",
+        "orders": 1,
+        "merchandise_value": "119.90",
+        "pct_of_state": "100.0"
+      },
+      {
+        "seller_state": "SP",
+        "state_rank": 1,
+        "seller_id": "7e93a43ef30c4f03f38b393420bc753a",
+        "orders": 80,
+        "merchandise_value": "50620.09",
+        "pct_of_state": "6.0"
+      },
+      {
+        "seller_state": "SP",
+        "state_rank": 2,
+        "seller_id": "7a67c85e85bb2ce8582c35f2203ad736",
+        "orders": 202,
+        "merchandise_value": "24363.96",
+        "pct_of_state": "2.9"
+      },
+      {
+        "seller_state": "SP",
+        "state_rank": 3,
+        "seller_id": "4a3ca9315b744ce9f8e9374361493884",
+        "orders": 234,
+        "merchandise_value": "24037.10",
+        "pct_of_state": "2.9"
+      }
+    ],
+    "Q3": [
+      {
+        "customer_state": "SP",
+        "delivered_orders": 3544,
+        "late_orders": 147,
+        "on_time_pct": "95.9",
+        "avg_delivery_days": "10.7"
+      },
+      {
+        "customer_state": "RJ",
+        "delivered_orders": 1309,
+        "late_orders": 57,
+        "on_time_pct": "95.6",
+        "avg_delivery_days": "12.7"
+      },
+      {
+        "customer_state": "MG",
+        "delivered_orders": 1205,
+        "late_orders": 21,
+        "on_time_pct": "98.3",
+        "avg_delivery_days": "11.9"
+      },
+      {
+        "customer_state": "RS",
+        "delivered_orders": 559,
+        "late_orders": 10,
+        "on_time_pct": "98.2",
+        "avg_delivery_days": "14.2"
+      },
+      {
+        "customer_state": "PR",
+        "delivered_orders": 536,
+        "late_orders": 14,
+        "on_time_pct": "97.4",
+        "avg_delivery_days": "12.5"
+      },
+      {
+        "customer_state": "SC",
+        "delivered_orders": 376,
+        "late_orders": 37,
+        "on_time_pct": "90.2",
+        "avg_delivery_days": "16.4"
+      },
+      {
+        "customer_state": "BA",
+        "delivered_orders": 323,
+        "late_orders": 25,
+        "on_time_pct": "92.3",
+        "avg_delivery_days": "21.8"
+      },
+      {
+        "customer_state": "ES",
+        "delivered_orders": 182,
+        "late_orders": 7,
+        "on_time_pct": "96.2",
+        "avg_delivery_days": "14.1"
+      },
+      {
+        "customer_state": "GO",
+        "delivered_orders": 174,
+        "late_orders": 5,
+        "on_time_pct": "97.1",
+        "avg_delivery_days": "17.3"
+      },
+      {
+        "customer_state": "DF",
+        "delivered_orders": 152,
+        "late_orders": 2,
+        "on_time_pct": "98.7",
+        "avg_delivery_days": "14.0"
+      },
+      {
+        "customer_state": "PE",
+        "delivered_orders": 149,
+        "late_orders": 7,
+        "on_time_pct": "95.3",
+        "avg_delivery_days": "18.7"
+      },
+      {
+        "customer_state": "CE",
+        "delivered_orders": 125,
+        "late_orders": 16,
+        "on_time_pct": "87.2",
+        "avg_delivery_days": "25.3"
+      },
+      {
+        "customer_state": "PA",
+        "delivered_orders": 123,
+        "late_orders": 3,
+        "on_time_pct": "97.6",
+        "avg_delivery_days": "20.8"
+      },
+      {
+        "customer_state": "MT",
+        "delivered_orders": 92,
+        "late_orders": 7,
+        "on_time_pct": "92.4",
+        "avg_delivery_days": "20.1"
+      },
+      {
+        "customer_state": "MA",
+        "delivered_orders": 85,
+        "late_orders": 6,
+        "on_time_pct": "92.9",
+        "avg_delivery_days": "21.0"
+      },
+      {
+        "customer_state": "SE",
+        "delivered_orders": 64,
+        "late_orders": 7,
+        "on_time_pct": "89.1",
+        "avg_delivery_days": "27.8"
+      },
+      {
+        "customer_state": "PB",
+        "delivered_orders": 63,
+        "late_orders": 6,
+        "on_time_pct": "90.5",
+        "avg_delivery_days": "21.2"
+      },
+      {
+        "customer_state": "AL",
+        "delivered_orders": 62,
+        "late_orders": 13,
+        "on_time_pct": "79.0",
+        "avg_delivery_days": "27.4"
+      },
+      {
+        "customer_state": "MS",
+        "delivered_orders": 60,
+        "late_orders": 1,
+        "on_time_pct": "98.3",
+        "avg_delivery_days": "14.8"
+      },
+      {
+        "customer_state": "PI",
+        "delivered_orders": 58,
+        "late_orders": 3,
+        "on_time_pct": "94.8",
+        "avg_delivery_days": "22.7"
+      },
+      {
+        "customer_state": "RN",
+        "delivered_orders": 52,
+        "late_orders": 3,
+        "on_time_pct": "94.2",
+        "avg_delivery_days": "21.3"
+      },
+      {
+        "customer_state": "TO",
+        "delivered_orders": 41,
+        "late_orders": 2,
+        "on_time_pct": "95.1",
+        "avg_delivery_days": "17.3"
+      },
+      {
+        "customer_state": "RO",
+        "delivered_orders": 38,
+        "late_orders": 3,
+        "on_time_pct": "92.1",
+        "avg_delivery_days": "20.5"
+      },
+      {
+        "customer_state": "AM",
+        "delivered_orders": 30,
+        "late_orders": 1,
+        "on_time_pct": "96.7",
+        "avg_delivery_days": "24.7"
+      },
+      {
+        "customer_state": "AC",
+        "delivered_orders": 17,
+        "late_orders": 0,
+        "on_time_pct": "100.0",
+        "avg_delivery_days": "22.1"
+      },
+      {
+        "customer_state": "RR",
+        "delivered_orders": 9,
+        "late_orders": 1,
+        "on_time_pct": "88.9",
+        "avg_delivery_days": "37.1"
+      },
+      {
+        "customer_state": "AP",
+        "delivered_orders": 8,
+        "late_orders": 2,
+        "on_time_pct": "75.0",
+        "avg_delivery_days": "42.1"
+      }
+    ]
+  }
+}

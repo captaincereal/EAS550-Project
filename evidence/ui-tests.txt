@@ -1,0 +1,37 @@
+Python: 3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]
+UI packages: streamlit==1.57.0, pandas==3.0.3, altair==6.1.0
+Command: python -m unittest discover -s tests -v
+
+2026-12-13 12:49:29.710 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_cache_hit_keeps_the_original_fetch_time (test_dashboard.DashboardTests.test_cache_hit_keeps_the_original_fetch_time) ... 2026-12-13 12:49:29.718 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+ok
+test_cache_separates_states_and_reuses_an_existing_state (test_dashboard.DashboardTests.test_cache_separates_states_and_reuses_an_existing_state) ... 2026-12-13 12:49:29.763 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_results_have_no_misleading_metrics_or_charts (test_dashboard.DashboardTests.test_empty_results_have_no_misleading_metrics_or_charts) ... 2026-12-13 12:49:33.622 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_empty_results_still_require_columns (test_dashboard.DashboardTests.test_empty_results_still_require_columns) ... 2026-12-13 12:49:33.686 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_error_does_not_expose_backend_details_and_is_not_cached (test_dashboard.DashboardTests.test_error_does_not_expose_backend_details_and_is_not_cached) ... 2026-12-13 12:49:33.725 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_filter_updates_both_queries_charts_and_kpis (test_dashboard.DashboardTests.test_filter_updates_both_queries_charts_and_kpis) ... 2026-12-13 12:49:36.490 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_fractional_order_count_is_rejected (test_dashboard.DashboardTests.test_fractional_order_count_is_rejected) ... ok
+test_invalid_state_never_reaches_the_backend (test_dashboard.DashboardTests.test_invalid_state_never_reaches_the_backend) ... ok
+test_missing_backend_has_a_safe_error (test_dashboard.DashboardTests.test_missing_backend_has_a_safe_error) ... 2026-12-13 12:49:39.635 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_month_times_do_not_drop_values_from_the_chart (test_dashboard.DashboardTests.test_month_times_do_not_drop_values_from_the_chart) ... 2026-12-13 12:49:39.655 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_one_cent_difference_is_rejected (test_dashboard.DashboardTests.test_one_cent_difference_is_rejected) ... 2026-12-13 12:49:42.270 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_only_one_empty_result_is_rejected (test_dashboard.DashboardTests.test_only_one_empty_result_is_rejected) ... 2026-12-13 12:49:42.326 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_partial_category_results_are_rejected (test_dashboard.DashboardTests.test_partial_category_results_are_rejected) ... 2026-12-13 12:49:42.366 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_two_times_in_the_same_month_are_duplicate_keys (test_dashboard.DashboardTests.test_two_times_in_the_same_month_are_duplicate_keys) ... ok
+test_zero_item_value_is_valid (test_dashboard.DashboardTests.test_zero_item_value_is_valid) ... 2026-12-13 12:49:42.446 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 14.485s
+
+OK

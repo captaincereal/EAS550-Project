@@ -66,9 +66,9 @@ models:
       - name: line_total
         description: Measure. price plus freight_value.
       - name: delivery_days
-        description: Whole days from purchase to delivery. Null until delivered. Average it, don't sum it.
+        description: Calendar date difference from purchase to delivery. Null until delivered. Collapse to one row per order before averaging, and don't sum it.
       - name: is_late
-        description: True when delivered after the estimate. Null until delivered.
+        description: Timestamp comparison with the estimated delivery time. Null until delivered. The analytical delivery query instead compares calendar dates, so a delivery on the estimated day counts as on time there.
 
   - name: dim_customers
     description: One row per customer record. A repeat buyer has several rows sharing one customer_unique_id.

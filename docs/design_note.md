@@ -12,7 +12,7 @@ The five Olist tables store:
 ## Why the tables are in third normal form (3NF)
 
 Important dependencies in the database:
-- `customers.customer_id` determines the customer state and can be used to identify repeat buyers.
+- `customers.customer_id` determines `customer_unique_id` and customer state. It identifies the order-specific customer record. Repeat buyers are identified through `customer_unique_id`.
 - `sellers.seller_id` determines seller state. `products.product_id` determines product category.
 - `orders.order_id` determines the state of an individual order, including its buyer, status, and order dates. `orders.customer_id` is another candidate key for `orders`.
 - The pair `(order_id, order_item_id)` determines the product, seller, shipping deadline, price, and freight for a line. The order ID identifies the order, and the line number identifies a position within that order. Different orders can include the same product, and an order can include the same product more than once. `order_items` resolves this many-to-many relationship and captures the seller assigned to each line.

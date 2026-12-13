@@ -4,6 +4,8 @@
 
 The diagram source is [star_schema.mmd](star_schema.mmd). The models live in `dbt/models/marts/`.
 
+The diagram's PK and FK labels describe logical keys and join paths. dbt data tests check uniqueness and relationships. These models don't create PostgreSQL primary-key or foreign-key constraints on the analytical tables.
+
 ## Grain
 
 `fct_order_items` has one row per order item line. A line is identified by `order_id` plus `order_item_id`, and `order_item_key` joins the two into a single column. Order status and delivery fields repeat across all lines of the same order. The fact also stores purchased_at, delivered_at, and estimated_delivery_at, omitted from the diagram.

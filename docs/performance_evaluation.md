@@ -1,28 +1,12 @@
-# Performance Evaluation
-## Baseline
-Using the large fixtures (containing 750 orders from 750 customers, which contained 850 order items), I ran the following query three times:
-```azure
-EXPLAIN (ANALYZE, BUFFERS)
-SELECT
-    o.order_id,
-    o.order_status,
-    c.customer_state,
-    oi.product_id,
-    oi.price,
-    oi.freight_value
-FROM orders o
-JOIN customers c
-    ON o.customer_id = c.customer_id
-JOIN order_items oi
-    ON o.order_id = oi.order_id;
-```
-The average plan time for this query was 0.322 ms, and the average execution time was 0.570 ms, giving a good baseline for performance.
-The query estimated a return of 850 rows, and actually returned 850 rows. 
+# Performance comparison
 
-## Index Evaluation
-Next, I ran a similar query to determine the database's index optimization:
-```azure
-EXPLAIN (ANALYZE, BUFFERS)
+The December 13 recheck uses the saved `fixtures/large` data on PostgreSQL 18.6. It contains 750 orders, 750 customer records, and 850 item lines. The SP selection contains 313 orders and produces 351 joined item rows.
+
+The [original Phase 2 note](https://github.com/jmgensel/EAS550-Project/blob/5e75daea7d922b870b470b5b377227af6fd8a4a3/docs/performance_evaluation.md) reported 313 result rows for this item-line query. That figure doesn't reproduce against the saved fixture. The comparison below uses the new measurements and links the actual output in [performance-review.json](../evidence/performance-review.json).
+
+## Query and index
+
+```sql
 SELECT
     o.order_id,
     o.order_status,
@@ -30,165 +14,59 @@ SELECT
     oi.product_id,
     oi.price,
     oi.freight_value
-FROM orders o
-JOIN customers c
-    ON o.customer_id = c.customer_id
-JOIN order_items oi
-    ON o.order_id = oi.order_id
+FROM public.orders AS o
+JOIN public.customers AS c ON o.customer_id = c.customer_id
+JOIN public.order_items AS oi ON o.order_id = oi.order_id
 WHERE c.customer_state = 'SP';
 ```
-This gave an average of 1.666 ms planning time and 1.742 ms execution time over three trials.
-The initial join estimated 850 rows, and was also actually 850 rows.
-The customer_state filter estimated that 313 rows would remain, and was correct as 313 rows did actually remain after the WHERE filter.
 
-After creating the following index, I repeated the experiment:
-```azure
-CREATE INDEX idx_customers_state
-ON customers (customer_state);
+The tested index targets the customer-state restriction:
+
+```sql
+CREATE INDEX idx_review_customers_state
+ON public.customers (customer_state);
 ```
-This gave an average of 0.794 ms planning time and 0.524 ms execution time over three trials.
-However, reviewing PostgreSQL's query plan, it was apparent that it decided to not use the new index and just perform a sequential scan as before.
-The speedup is therefore *likely* due to repeated queries completing faster, as was evident by the very slow first query execution before indexing. 
-The most likely reason that the additional index was not used was simply due to the relatively small size of the database.
-The same number of rows was returned for both queries.
 
-## CTE Rewrite Performance Evaluation
-I ran the following query for a baseline:
-```azure
-EXPLAIN (ANALYZE, BUFFERS)
-SELECT
-    o.order_id,
-    o.order_status,
-    c.customer_state,
-    oi.product_id,
-    oi.price,
-    oi.freight_value
-FROM orders o
-JOIN customers c
-    ON o.customer_id = c.customer_id
-JOIN order_items oi
-    ON o.order_id = oi.order_id
-WHERE c.customer_state = 'SP'
-ORDER BY o.order_id, oi.product_id;
-```
-The first join estimated 355 rows, but actually returned 351 rows.
-The second join estimated 313 rows and actually returned 313 rows.
-The WHERE filter estimated that 313 rows would remain, and 313 rows did in fact remain after the filter. 
+The same query ran before and after adding the index. `ANALYZE` ran before measurement and again on customers after index creation. Both versions used the same local database and connection. The tables had already been accessed by dbt and the analytical queries, so these are warm-cache measurements.
 
-Next, I ran this EXPLAIN query:
-```azure
-EXPLAIN (ANALYZE, BUFFERS)
-WITH filtered_customers AS (
-    SELECT
-        customer_id,
-        customer_state
-    FROM customers
-    WHERE customer_state = 'SP'
-)
-SELECT
-    o.order_id,
-    o.order_status,
-    c.customer_state,
-    oi.product_id,
-    oi.price,
-    oi.freight_value
-FROM orders o
-JOIN filtered_customers c
-    ON o.customer_id = c.customer_id
-JOIN order_items oi
-    ON o.order_id = oi.order_id;
-```
-After running this query three times, its average planning time was 0.350 ms and its average execution time was 0.447 ms.
-Over the three attempts, planning got slightly slower while execution got significantly faster.
+## Timings and equal results
 
-The join estimated 313 rows and actually returned 313 rows. The filter also estimated and was actually 313 rows.
+All times are milliseconds. Each cell shows planning time followed by execution time.
 
-Then, I re-ran the original query and the following CTE query:
-```azure
-EXPLAIN (ANALYZE, BUFFERS)
-WITH filtered_customers AS (
-    SELECT
-        customer_id,
-        customer_state
-    FROM customers
-    WHERE customer_state = 'SP'
-)
-SELECT
-    o.order_id,
-    o.order_status,
-    c.customer_state,
-    oi.product_id,
-    oi.price,
-    oi.freight_value
-FROM orders o
-JOIN filtered_customers c
-    ON o.customer_id = c.customer_id
-JOIN order_items oi
-    ON o.order_id = oi.order_id
-ORDER BY o.order_id, oi.product_id;
-```
-The original query returned 313 rows, the same as before, and the CTE query returned the same result.
-The query plan indicated that the CTE was in fact optimized into the query, as there was no separate CTE scan.
-So, there is no evidence that the CTE significantly improved efficiency.
-In fact, the query plans were the same except for a sort at the beginning of the last query.
-However, we also can't assume that it does not improve efficiency due to the relatively small size of the fixture, so CTE analysis remains uncertain.
+| Version | Run 1 | Run 2 | Run 3 | Median planning | Median execution |
+| --- | --- | --- | --- | ---: | ---: |
+| Before index | 0.605 / 0.880 | 0.387 / 1.037 | 0.367 / 0.892 | 0.387 | 0.892 |
+| After index | 0.661 / 1.009 | 0.349 / 0.793 | 0.324 / 0.758 | 0.349 | 0.793 |
 
-## Scan & Join Behavior
-All queries discussed above utilized sequential scans to retrieve rows. 
-This continued even after creating the customer_state index,
-suggesting that the database estimated that scanning a table of this size (750 rows) was more efficient than using an index.
+Each version returned 351 rows. The complete results were sorted and fingerprinted, and both fingerprints matched. Equal row counts alone weren't used as the equality check.
 
-All queries also used hash joins exclusively.
+The small difference in median execution time doesn't establish an indexing benefit. Both versions used the same plan shape, and ordinary cache and timing variation remain plausible explanations.
 
-The CTE execution plan did not include a separate CTE scan,
-which shows that PostgreSQL integrated the CTE into the query instead of using it separately.
+## Plan interpretation
 
-## Full Runtime Data
-All runtimes are in ms. Times will be recorded in the following format:
+The saved plans include every `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` result from the six runs.
 
-(first plan time, first execution time)
+- The root hash join estimated 355 rows and returned 351.
+- The customer scan estimated and returned 313 SP customer records. Joining those to orders produced 313 orders.
+- Joining to 850 item lines produced 351 result rows because an order can contain several items.
+- Both versions used sequential scans and hash joins. The new state index wasn't selected.
 
-(second plan time, second execution time)
+SP matches about 42% of the customer table, and the fixture has only 750 customer rows. A sequential scan is a reasonable plan for this data. Creating an index doesn't require PostgreSQL to use it.
 
-(third plan time, third execution time)
+## Table sizes
 
-Averages: (average plan time, average execution time)
-### Baseline Performance (Join orders, customers, order_items)
-(0.310, 0.503)
+These values come from `pg_total_relation_size` before the extra index. They include the table and its existing indexes and associated storage.
 
-(0.404, 0.740)
+| Table | Rows | Bytes |
+| --- | ---: | ---: |
+| customers | 750 | 204,800 |
+| orders | 750 | 311,296 |
+| order_items | 850 | 245,760 |
+| products | 718 | 172,032 |
+| sellers | 417 | 122,880 |
 
-(0.251, 0.467)
+After creating the state index, total customer-table storage was 221,184 bytes.
 
-Averages: (0.322, 0.570)
-### Optimization Performance Baseline (same as baseline but with customer_state filter)
-(3.890, 4.062)
+## Limits
 
-(0.859, 0.814)
-
-(0.248, 0.350)
-
-Averages: (1.666, 1.742)
-### Optimization Performance After Index
-(1.346, 0.569)
-
-(0.772, 0.651)
-
-(0.265, 0.352)
-
-Averages: (0.794, 0.524)
-
-## Experiment Limitations
-There are two main limitations to this experiment: caching and the small size in data for the fixture.
-
-Caching, in short, saves information from recent queries in temporary memory to optimize repeated queries.
-For this experiment, that means that the first time a specific query is run will take considerably longer,
-so before/after comparisons (such as with indexing or CTE) will generally provide a speed boost to the "after".
-So, it's hard to say for sure how much speedup we saw was just caused by caching rather than other optimizations like indexing or CTE.
-
-The other limitation is in the small dataset.
-Firstly, smaller datasets will often run exponentially faster than large datasets, so our results may not transfer well to a full database.
-More importantly, smaller datasets do not make as much use of optimizations than a large database can.
-As discussed above, the index I created was not actually used by PostgreSQL because it found that a sequential scan would be faster.
-
-Ultimately, these limitations make this experiment quite flawed, and we cannot extrapolate it to the full database in a production environment.
+This check supports an equal-results comparison and explains the plan for the saved fixture. Three warm-cache runs on a small local database don't establish a general speedup or predict Render and Neon performance. The older CTE timings aren't reused as new measurements. The new comparison tests the state index only.

@@ -36,20 +36,20 @@ Of 9,436 delivered orders, 406 were late, so 95.7% arrived on time. By state, DF
 
 ## Run the queries
 
-Install `requirements.txt` and `dbt/requirements.txt`, then set the `DB_*` variables from the README for an empty local database. Load a fixture from the repository root:
+Install `requirements.txt` and `requirements-dev.txt`, then set the database variables from the README for an empty local database. Load a fixture from the repository root:
 
 ```powershell
 $env:FIXTURE_PATH = 'fixtures/small'
-python src/load_fixture.py
+.\.venv\Scripts\python.exe src/load_fixture.py
 ```
 
-From `dbt/`, run:
+From the repository root, build the models:
 
-```text
-dbt build --profiles-dir .
+```powershell
+.\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
 ```
 
-Then from the repository root, in PowerShell (it prompts for the database password):
+Then run the SQL using the connection variables and `PGPASSWORD` from the README:
 
 ```powershell
 psql -X -v ON_ERROR_STOP=1 `
