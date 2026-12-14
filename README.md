@@ -71,6 +71,11 @@ $env:FIXTURE_PATH = 'fixtures/small'
 .\.venv\Scripts\python.exe src/load_fixture.py
 ```
 
+To load the full dataset on Neon, run
+```powershell
+python src/load_full.py
+```
+
 ## Dashboard and tests
 
 The dashboard expects functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
