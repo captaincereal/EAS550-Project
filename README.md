@@ -2,7 +2,9 @@
 
 This EAS 550 project loads Olist order data into PostgreSQL, builds analytical models with dbt, and presents monthly item value and product-category totals in Streamlit. Both dashboard charts use a customer-state filter.
 
-The repository includes the Phase 1 ingestion and verification code, Phase 2 models and SQL, and the Phase 3 interface. Matt's application query module and restricted Neon connection aren't included yet. There isn't a hosted application URL yet.
+[Open the live dashboard](https://olist-sales-explorer.onrender.com/) to try the state filter and compare both charts. No installation or database password is needed.
+
+To run Streamlit on your computer against Neon, follow [Install](#install) and [Dashboard and tests](#dashboard-and-tests). To reproduce the data pipeline locally, follow [Install](#install) and [Build the database](#build-the-database). These are separate tasks.
 
 ## Rubric requirements
 | Requirement             | Where To Find                                                                                      |
@@ -26,29 +28,73 @@ The loader selects the earliest 10,000 orders by purchase time, with `order_id` 
 
 ## Install
 
-Use Python 3.13.13 and PostgreSQL with its client tools available on PATH. From the repository root in PowerShell:
+These Windows instructions use Git, Python 3.13.13 and PowerShell 7. The local database build also needs PostgreSQL with the command-line tools installed. Open PowerShell in a folder where you want a new copy of the project. If you already cloned it, start in the repository root (the folder containing `requirements.txt`) and skip the clone and cd commands. Stop at the first failed command and fix it before continuing.
+
+```powershell
+git clone https://github.com/jmgensel/EAS550-Project.git
+cd EAS550-Project
+```
+
+Create a virtual environment and install the dependencies. Keep this terminal open for the remaining steps.
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
 ```
 
-On macOS or Linux, use `.venv/bin/python` and `.venv/bin/dbt` in place of the Windows executable paths. `requirements-dev.txt` installs dbt, SQLFluff, and the psycopg2 driver used by the fixture loader. The full CSV loader uses the psycopg 3 driver in `requirements.txt`.
+On macOS or Linux, use `.venv/bin/python` and `.venv/bin/dbt` in place of the Windows executable paths. `requirements-dev.txt` installs dbt and SQLFluff. `requirements.txt` supplies Psycopg 2 for fixtures and Psycopg 3 for the replay and dashboard.
 
 ## Build the database
 
-Create an empty project database first. Configure the loading role in your terminal. It needs permission to create and populate the source and analytical objects.
+### 1. Check PostgreSQL
+
+Use a running local PostgreSQL server and a local account that can create databases. The examples use the default Windows administrator role `postgres` and port `5432`. Do not use the Neon reader here. The replay replaces the contents of all five source tables.
+
+Run `psql --version` and `createdb --version`. If either command is missing, add the PostgreSQL tools to this terminal's PATH. Replace 18 with your installed version.
+
+```powershell
+$env:Path = "C:\Program Files\PostgreSQL\18\bin;$env:Path"
+psql --version
+createdb --version
+```
+
+### 2. Set the local connection
+
+Use a clean checkout without a `.env` or `.env.local` file. The loader reads those files and a saved `DATABASE_URL` could override the local settings. Adjust the port and username below if needed. Enter the password you chose during PostgreSQL installation.
 
 ```powershell
 $env:DATABASE_URL = '' # Use the DB_* settings below instead of an existing URL.
 $env:DB_HOST = '127.0.0.1'
 $env:DB_PORT = '5432'
 $env:DB_NAME = 'olist_local'
-$env:DB_USER = 'your_postgres_user'
+$env:DB_USER = 'postgres'
+$env:DB_SSLMODE = 'prefer'
 $env:DB_PASSWORD = Read-Host 'Database password' -MaskInput
 $env:PGPASSWORD = $env:DB_PASSWORD
+pg_isready -h $env:DB_HOST -p $env:DB_PORT
+```
 
+Expect `accepting connections`. If you see `no response`, check that the PostgreSQL service is running and the port matches your installation.
+
+### 3. Create the database and tables once
+
+```powershell
+createdb -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER $env:DB_NAME
+```
+
+If the database already exists, choose a new name by changing `$env:DB_NAME` and rerun `createdb`. If authentication fails, check the local username and password in step 2. Run the schema only on a new empty database.
+
+```powershell
 psql -X -v ON_ERROR_STOP=1 -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -f sql/schema.sql
+```
+
+Expect five `CREATE TABLE` messages and `COMMIT`. If you see `relation already exists`, check that you selected an empty database.
+
+### 4. Load and verify the CSVs
+
+Check that `data/` contains all five Olist CSV files. Windows line endings can change file checksums relative to the source manifest. The replay compares the files on disk across two loads. Look for the report in `evidence/reproduced.json` with `"status": "passed"` and an empty `problems` list.
+
+```powershell
 .\.venv\Scripts\python.exe -m src.verify --replay --data-dir data --output evidence/reproduced.json
 ```
 
@@ -56,7 +102,9 @@ The replay loads the data twice and compares counts, keys, relationships, moneta
 
 The saved [Phase 1 evidence](evidence/phase1.json) records 10,000 orders, 10,000 customer records, 11,192 item lines, 5,253 products, and 890 sellers. Item prices total BRL 1,420,857.13 and freight totals BRL 216,858.65. There are 153 orders without item lines. The sample runs from September 4, 2016 through May 17, 2017.
 
-Build and document the analytical models, then run the SQL:
+### 5. Build and test the models
+
+Keep the same PowerShell session so dbt uses the local settings from step 2. Check for zero errors in the dbt build before generating documentation and running the analytical queries.
 
 ```powershell
 .\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
@@ -64,35 +112,31 @@ Build and document the analytical models, then run the SQL:
 psql -X -v ON_ERROR_STOP=1 -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d $env:DB_NAME -f sql/analytical_queries.sql
 ```
 
-For a smaller database, use `fixtures/small` or `fixtures/large` with `src/load_fixture.py` instead of the schema and full-load commands. That script creates the schema itself. Use a separate empty database for each fixture.
+Close the terminal when you are done to clear the session’s database settings.
+
+### Optional fixture run
+
+To try the smaller sample, complete steps 1 and 2, then run the following commands in place of steps 3 and 4. The loader creates its own tables. Use a new database name for each run.
 
 ```powershell
+$env:DB_NAME = 'olist_small'
+createdb -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER $env:DB_NAME
 $env:FIXTURE_PATH = 'fixtures/small'
 .\.venv\Scripts\python.exe src/load_fixture.py
 ```
 
-To load the full dataset on Neon, run
-```powershell
-python src/load_full.py
-```
+After the fixture loader finishes, run step 5 against that fixture database. Close the terminal when finished to clear the session's database settings.
 
 ## Dashboard and tests
 
 You can find the live dashboard at https://olist-sales-explorer.onrender.com/
 
-The dashboard expects functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
+To run the Streamlit interface locally against the deployed data, use the virtual environment from Install. Only `APP_DATABASE_URL` is needed for [the dashboard queries](app/queries.py). Ask a maintainer privately for a read-only Neon URL with `sslmode=require`. Do not use an owner URL or commit credentials.
 
-First, update environment variables to use the Neon database:
-```powershell
-$env:APP_DATABASE_URL="postgresql://dashboard_reader:npg_VF9LSz5rGEMN@ep-cold-butterfly-beatcqc7-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
-$env:DB_HOST="ep-cold-butterfly-beatcqc7-pooler.c-9.us-east-2.aws.neon.tech"
-$env:DB_PORT="5432"
-$env:DB_USER="dashboard_reader"
-$env:DB_PASSWORD="npg_VF9LSz5rGEMN"
-$env:DB_NAME="neondb"
-```
+In PowerShell 7, paste the URL alone at the masked prompt. Open the Local URL printed by Streamlit. Change **Customer state** from **All states** to **SP** and check that both charts update. Press Ctrl+C to stop the server.
 
 ```powershell
+$env:APP_DATABASE_URL = Read-Host 'Read-only Neon URL' -MaskInput
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
 ```
 
@@ -112,7 +156,7 @@ Item value means the sum of item prices in BRL, excluding freight, canceled orde
 
 Orders without item lines don't enter the fact table. The sample is chronological, and the last month is incomplete. A higher monthly total doesn't establish growth across the full Olist business.
 
-The remaining Phase 3 work is database integration, Render deployment, database-backed screenshots, two supported application findings, the team video, review links, and a final tagged commit. See [the dashboard notes](docs/dashboard.md) for the checks and startup configuration.
+See [the dashboard notes](docs/dashboard.md) for the checks and startup configuration.
 
 Analytical Questions answered by the dashboard:
 - How does merchandise value change over time, and how does it vary by customer state?
