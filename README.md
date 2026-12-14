@@ -78,6 +78,8 @@ python src/load_full.py
 
 ## Dashboard and tests
 
+You can find the live dashboard at https://olist-sales-explorer.onrender.com/
+
 The dashboard expects functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
 
 First, update environment variables to use the Neon database:
