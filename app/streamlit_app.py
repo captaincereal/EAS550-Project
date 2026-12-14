@@ -5,6 +5,11 @@ import sys
 
 import pandas as pd
 import streamlit as st
+import logging
+from dotenv import load_dotenv
+
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.dashboard_data import STATES, load_dashboard_data
@@ -22,9 +27,14 @@ state = None if selected == "All states" else selected
 try:
     with st.spinner("Loading results..."):
         monthly, categories, fetched_at = load_dashboard_data(state)
-except Exception:
-    # Query errors can contain credentials. Keep their details off the page.
-    st.error("Results are temporarily unavailable. Please try again later.")
+except Exception as exc:
+    logger.error(
+        "Dashboard request failed: %s",
+        type(exc).__name__,
+    )
+    st.error(
+        "Results are temporarily unavailable. Please try again later."
+    )
     st.stop()
 
 if monthly.empty:

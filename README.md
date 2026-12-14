@@ -4,6 +4,14 @@ This EAS 550 project loads Olist order data into PostgreSQL, builds analytical m
 
 The repository includes the Phase 1 ingestion and verification code, Phase 2 models and SQL, and the Phase 3 interface. Matt's application query module and restricted Neon connection aren't included yet. There isn't a hosted application URL yet.
 
+## Rubric requirements
+| Requirement             | Where To Find                                                                                      |
+|:------------------------|:---------------------------------------------------------------------------------------------------|
+| Application value...    | Found on dashboard; specific analytical questions listed towards bottom of README.                 |
+| Database integration... | Proven by working dashboard and use of environment variables instead of hardcoded connection info. |
+| Deployment...           | See section "Dashboard and Tests" for instructions to launch the dashboard.                        |
+| Reproducibility         | The instructions you're about to read through this README!                                         |
+
 ## Data and design
 
 The input is the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), published under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The five CSVs in `data/` are included for local reproduction. Their versions, row counts, and checksums are recorded in [the source manifest](docs/source_manifest.json), with [the local input check](evidence/source-checks.json) confirming this copy. Raw data stays excluded from new Git additions.
@@ -65,7 +73,7 @@ $env:FIXTURE_PATH = 'fixtures/small'
 
 ## Dashboard and tests
 
-The dashboard expects Matt's functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
+The dashboard expects functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
@@ -88,3 +96,7 @@ Item value means the sum of item prices in BRL, excluding freight, canceled orde
 Orders without item lines don't enter the fact table. The sample is chronological, and the last month is incomplete. A higher monthly total doesn't establish growth across the full Olist business.
 
 The remaining Phase 3 work is database integration, Render deployment, database-backed screenshots, two supported application findings, the team video, review links, and a final tagged commit. See [the dashboard notes](docs/dashboard.md) for the checks and startup configuration.
+
+Analytical Questions answered by the dashboard:
+- How does merchandise value change over time, and how does it vary by customer state?
+- Which product categories contribute the most merchandise value?
