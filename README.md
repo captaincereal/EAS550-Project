@@ -71,10 +71,10 @@ $env:DB_USER = 'postgres'
 $env:DB_SSLMODE = 'prefer'
 $env:DB_PASSWORD = Read-Host 'Database password' -MaskInput
 $env:PGPASSWORD = $env:DB_PASSWORD
-pg_isready -h $env:DB_HOST -p $env:DB_PORT
+pg_isready -h $env:DB_HOST -p $env:DB_PORT -U $env:DB_USER -d postgres
 ```
 
-Expect `accepting connections`. If you see `no response`, check that the PostgreSQL service is running and the port matches your installation.
+Expect `accepting connections`. This checks server availability. The next step checks your login and permission to create a database. If you see `no response`, check that the PostgreSQL service is running and the port matches your installation.
 
 ### 3. Create the database and tables once
 
@@ -104,7 +104,7 @@ The saved [Phase 1 evidence](evidence/phase1.json) records 10,000 orders, 10,000
 
 ### 5. Build and test the models
 
-Keep the same PowerShell session so dbt uses the local settings from step 2. Check for zero errors in the dbt build before generating documentation and running the analytical queries.
+Keep the same PowerShell session so dbt uses the local settings from step 2. Check for zero errors in the dbt build before generating documentation and running the analytical queries. The full sample should give 30 passing dbt steps. Look for `dbt/target/catalog.json` after documentation generation and result tables in the terminal after the SQL runs.
 
 ```powershell
 .\.venv\Scripts\dbt.exe build --project-dir dbt --profiles-dir dbt
