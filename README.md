@@ -71,9 +71,26 @@ $env:FIXTURE_PATH = 'fixtures/small'
 .\.venv\Scripts\python.exe src/load_fixture.py
 ```
 
+To load the full dataset on Neon, run
+```powershell
+python src/load_full.py
+```
+
 ## Dashboard and tests
 
+You can find the live dashboard at https://olist-sales-explorer.onrender.com/
+
 The dashboard expects functions in `app/queries.py`, as specified in [the query interface](docs/dashboard_contract.md). After those functions and the read-only app connection are configured:
+
+First, update environment variables to use the Neon database:
+```powershell
+$env:APP_DATABASE_URL="postgresql://dashboard_reader:npg_VF9LSz5rGEMN@ep-cold-butterfly-beatcqc7-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+$env:DB_HOST="ep-cold-butterfly-beatcqc7-pooler.c-9.us-east-2.aws.neon.tech"
+$env:DB_PORT="5432"
+$env:DB_USER="dashboard_reader"
+$env:DB_PASSWORD="npg_VF9LSz5rGEMN"
+$env:DB_NAME="neondb"
+```
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
